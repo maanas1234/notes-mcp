@@ -1,0 +1,1 @@
+MCP is basically USB for AI tools
