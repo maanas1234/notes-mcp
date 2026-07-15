@@ -58,3 +58,8 @@ def search_note(title:str)->str:
     if not Match:
         return "No notes found."
     return  "\n\n".join(Match)
+
+
+
+if __name__ == "__main__":
+    mcp.run()
