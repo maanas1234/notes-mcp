@@ -2,7 +2,7 @@ from mcp.server.fastmcp import FastMCP
 import os 
 mcp = FastMCP("notes-server")
 
-NOTES_DIR = "notes"
+NOTES_DIR = os.path.join(os.path.dirname(__file__), "notes")
 
 @mcp.tool()
 def create_note(title:str, content:str)-> str:
@@ -11,3 +11,35 @@ def create_note(title:str, content:str)-> str:
     with open(path, "w") as f:
         f.write(content)
     return f"Note '{title} is created"
+
+
+@mcp.tool()
+def read_note(title:str) -> str:
+    """Read the note content of the given title."""
+    path = os.path.join(NOTES_DIR,f"{title}.md")
+    if not os.path.exists(path):
+        return f"Note '{title}' not found."
+    with open(path, "r") as f:
+        content=f.read()
+        return f"your note title: {title} is this:\n {content}"
+    
+
+@mcp.tool()
+def update_note(title:str,new_content:str)->str:
+    """Add the new_content to the existing note."""
+    path = os.path.join(NOTES_DIR,f"{title}.md")
+    if not os.path.exists(path):
+        return f"Note '{title}' not found."
+    with open(path, "w") as f:
+        f.write(new_content)
+    return f"{title} note updated"
+
+
+@mcp.tool()
+def delete_note(title:str)->str:
+    """delete the note with the given title"""
+    path = os.path.join(NOTES_DIR,f"{title}.md")
+    if not os.path.exists(path):
+        return f"Note '{title}' not found."
+    os.remove(path)
+    return f"{title} has been removed"
